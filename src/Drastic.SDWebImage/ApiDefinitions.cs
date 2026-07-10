@@ -4,7 +4,6 @@ using Foundation;
 using CoreAnimation;
 using CoreFoundation;
 using CoreImage;
-using Foundation;
 using ImageIO;
 using ObjCRuntime;
 using Drastic.SDWebImage;
