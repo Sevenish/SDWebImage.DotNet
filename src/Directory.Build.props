@@ -3,7 +3,7 @@
         <LangVersion>preview</LangVersion>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
-        <Version>1.0.7</Version>
+        <Version>1.0.9</Version>
         <Company>Drastic Actions</Company>
         <Copyright>Copyright (C) Drastic Actions</Copyright>
         <IsPackable>false</IsPackable>
@@ -16,15 +16,8 @@
     <PropertyGroup>
     <Authors>$(Company)</Authors>
       <PackageTags>SDWebImage images uikit ios mac catalyst tvos</PackageTags>
-      <PackageProjectUrl>https://github.com/drasticactions/Drastic.SDWebImage</PackageProjectUrl>
-      <PackageReleaseNotes>https://github.com/drasticactions/Drastic.SDWebImage/blob/main/CHANGELOG.md</PackageReleaseNotes>
       <PackageReadmeFile>README.md</PackageReadmeFile>
       <PackageIcon>favicon.png</PackageIcon>
-      <PackageLicenseExpression>MIT</PackageLicenseExpression>
-      <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
-      <PublishRepositoryUrl>true</PublishRepositoryUrl>
-      <EmbedUntrackedSources>true</EmbedUntrackedSources>
-      <DebugType>embedded</DebugType>
     </PropertyGroup>
 
 </Project>

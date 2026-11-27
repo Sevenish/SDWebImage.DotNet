@@ -1,5 +1,5 @@
 XBUILD=xcodebuild
-ROOT=$(PWD)
+ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 PROJECT_ROOT=$(ROOT)/../external/SDWebImage
 PROJECT=$(PROJECT_ROOT)/SDWebImage.xcodeproj
 BUILD_ROOT=$(PROJECT_ROOT)/build
@@ -18,9 +18,11 @@ FRAMEWORKS_TVOS=$(ROOT)/Frameworks/tvos
 IOS_SDK=iphoneos18.0
 MAC_SDK=macosx15.0
 
-all: iossimulator iosdevice maccatalyst tvossimulator tvosdevice mac xcframework dotnet
+.PHONY: all build pack iossimulator iosdevice maccatalyst tvossimulator tvosdevice mac xcframework dotnet nuget sharpie_ios sharpie_mac
 
-build: iossimulator iosdevice maccatalyst tvossimulator tvosdevice mac xcframework dotnet
+all: xcframework dotnet
+
+build: xcframework dotnet
 
 pack: build nuget
 
@@ -43,17 +45,15 @@ mac:
 	$(XBUILD) archive ONLY_ACTIVE_ARCH=NO -project $(PROJECT) -scheme $(TARGET_MAC) -destination "generic/platform=macOS,name=Any Mac" -archivePath $(BUILD_ROOT)/mac.xcarchive SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES
 
 xcframework:
-	rm -rf $(BUILD_ROOT)/SDWebImage.xcframework
-	$(XBUILD) -create-xcframework -framework $(BUILD_ROOT)/simulator.xcarchive/$(FRAMEWORK_PATH) -framework $(BUILD_ROOT)/tvsimulator.xcarchive/$(FRAMEWORK_PATH) -framework $(BUILD_ROOT)/tvos.xcarchive/$(FRAMEWORK_PATH) -framework $(BUILD_ROOT)/mac.xcarchive/$(FRAMEWORK_PATH) -framework $(BUILD_ROOT)/iOS.xcarchive/$(FRAMEWORK_PATH) -framework $(BUILD_ROOT)/catalyst.xcarchive/$(FRAMEWORK_PATH) -output $(BUILD_ROOT)/SDWebImage.xcframework
-	rm -rf $(FRAMEWORKS)
-	mkdir -p $(FRAMEWORKS)
-	mv $(BUILD_ROOT)/SDWebImage.xcframework $(FRAMEWORKS)/SDWebImage.xcframework
+	OVERWRITE="$(OVERWRITE)" "$(ROOT)/Scripts/build-xcframework.sh"
+
+OVERWRITE ?= 0
 
 dotnet:
-	dotnet build
+	dotnet build "$(ROOT)/Drastic.SDWebImage.sln"
 
 nuget:
-	dotnet pack --configuration Release
+	dotnet pack "$(ROOT)/Drastic.SDWebImage/Drastic.SDWebImage.csproj" --configuration Release
 
 sharpie_ios:
 	rm -rf $(BINDING_PROJECT_IOS)
