@@ -6,7 +6,7 @@ using ObjCRuntime;
 using SDWebImage;
 using UIKit;
 
-namespace Drastic.SDWebImage
+namespace SDWebImage.DotNet
 {
 	[Native]
 	public enum SDAnimatedImagePlaybackMode : ulong

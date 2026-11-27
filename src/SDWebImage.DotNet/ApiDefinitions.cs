@@ -6,7 +6,6 @@ using CoreFoundation;
 using CoreImage;
 using ImageIO;
 using ObjCRuntime;
-using Drastic.SDWebImage;
 
 #if MACOS
 using AppKit;
@@ -16,7 +15,7 @@ using UIKit;
 using BoundUIImage = global::UIKit.UIImage;
 #endif
 
-namespace Drastic.SDWebImage
+namespace SDWebImage.DotNet
 {
 	// typedef void (^SDWebImageNoParamsBlock)();
 	delegate void SDWebImageNoParamsHandler ();

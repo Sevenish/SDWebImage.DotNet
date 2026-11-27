@@ -18,13 +18,11 @@ FRAMEWORKS_TVOS=$(ROOT)/Frameworks/tvos
 IOS_SDK=iphoneos18.0
 MAC_SDK=macosx15.0
 
-.PHONY: all build pack iossimulator iosdevice maccatalyst tvossimulator tvosdevice mac xcframework dotnet nuget sharpie_ios sharpie_mac
+.PHONY: all build iossimulator iosdevice maccatalyst tvossimulator tvosdevice mac xcframework dotnet sharpie_ios sharpie_mac
 
 all: xcframework dotnet
 
 build: xcframework dotnet
-
-pack: build nuget
 
 iossimulator:
 	$(XBUILD) archive ONLY_ACTIVE_ARCH=NO -project $(PROJECT) -scheme $(TARGET_IOS) -destination "generic/platform=iOS Simulator" -archivePath $(BUILD_ROOT)/simulator.xcarchive -sdk iphonesimulator SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES
@@ -50,15 +48,12 @@ xcframework:
 OVERWRITE ?= 0
 
 dotnet:
-	dotnet build "$(ROOT)/Drastic.SDWebImage.sln"
-
-nuget:
-	dotnet pack "$(ROOT)/Drastic.SDWebImage/Drastic.SDWebImage.csproj" --configuration Release
+	dotnet build "$(ROOT)/SDWebImage.DotNet.sln"
 
 sharpie_ios:
 	rm -rf $(BINDING_PROJECT_IOS)
-	sharpie bind --sdk=$(IOS_SDK) --output="$(BINDING_PROJECT_IOS)" --namespace="Drastic.SDWebImage" --scope="$(FRAMEWORKS)/SDWebImage.xcframework/ios-arm64/SDWebImage.framework/Headers" $(FRAMEWORKS)/SDWebImage.xcframework/ios-arm64/SDWebImage.framework/Headers/*.h
+	sharpie bind --sdk=$(IOS_SDK) --output="$(BINDING_PROJECT_IOS)" --namespace="SDWebImage.DotNet" --scope="$(FRAMEWORKS)/SDWebImage.xcframework/ios-arm64/SDWebImage.framework/Headers" $(FRAMEWORKS)/SDWebImage.xcframework/ios-arm64/SDWebImage.framework/Headers/*.h
 
 sharpie_mac:
 	rm -rf $(BINDING_PROJECT_MACOS)
-	sharpie bind --sdk=$(MAC_SDK) --output="$(BINDING_PROJECT_MACOS)" --namespace="Drastic.SDWebImage" --scope="$(FRAMEWORKS)/SDWebImage.xcframework/macos-arm64_x86_64/SDWebImage.framework/Headers" $(FRAMEWORKS)/SDWebImage.xcframework/macos-arm64_x86_64/SDWebImage.framework/Headers/*.h
+	sharpie bind --sdk=$(MAC_SDK) --output="$(BINDING_PROJECT_MACOS)" --namespace="SDWebImage.DotNet" --scope="$(FRAMEWORKS)/SDWebImage.xcframework/macos-arm64_x86_64/SDWebImage.framework/Headers" $(FRAMEWORKS)/SDWebImage.xcframework/macos-arm64_x86_64/SDWebImage.framework/Headers/*.h

@@ -5,8 +5,7 @@
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>true</ImplicitUsings>
 		<IsBindingProject>true</IsBindingProject>
-		<IsPackable>true</IsPackable>
-		<Description>Drastic.SDWebImage is binding of SDWebImage, a library which provides an async image downloader with cache support.</Description>
+		<Description>SDWebImage.DotNet is a binding of SDWebImage, a library which provides an async image downloader with cache support.</Description>
 		<EnableDefaultCompileItems>false</EnableDefaultCompileItems>
 	</PropertyGroup>
 	<PropertyGroup Condition="'$(TargetFramework)' == 'net10.0-macos'">

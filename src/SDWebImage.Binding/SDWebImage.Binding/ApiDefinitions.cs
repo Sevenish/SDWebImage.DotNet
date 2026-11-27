@@ -9,7 +9,7 @@ using ObjCRuntime;
 using SDWebImage;
 using UIKit;
 
-namespace Drastic.SDWebImage
+namespace SDWebImage.DotNet
 {
 	// @interface ImageContentType (NSData)
 	[Category]

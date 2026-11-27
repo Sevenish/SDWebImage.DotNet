@@ -4,7 +4,7 @@
 
 An unofficial .NET binding for [SDWebImage](https://github.com/SDWebImage/SDWebImage), a native image downloader with cache support. Consumers reference the binding project directly.
 
-This project is maintained as a successor to the archived [Drastic.SDWebImage](https://github.com/drasticactions/Drastic.SDWebImage) binding. SDWebImage is a separate upstream project. The existing project and namespaces retain the `Drastic.SDWebImage` name for now.
+This project is maintained as a successor to the archived [Drastic.SDWebImage](https://github.com/drasticactions/Drastic.SDWebImage) binding. SDWebImage is a separate upstream project. The project and C# namespaces are named `SDWebImage.DotNet`.
 
 ## Native dependency
 
@@ -18,7 +18,7 @@ Initialize the pinned native source and build from the repository root:
 git submodule update --init external/SDWebImage
 cd src
 make xcframework OVERWRITE=1
-dotnet build Drastic.SDWebImage/Drastic.SDWebImage.csproj
+dotnet build SDWebImage.DotNet/SDWebImage.DotNet.csproj
 ```
 
 The generator verifies the checked-out native tag and stages the existing iOS device/simulator, macOS, Mac Catalyst, and tvOS device/simulator slices in a temporary directory before installing the result at `src/Frameworks/SDWebImage.xcframework`. That path is ignored by Git. `OVERWRITE=1` is required when it already exists and replaces only that XCFramework, not the rest of `src/Frameworks`.

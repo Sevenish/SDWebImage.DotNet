@@ -9,7 +9,7 @@ using ImageIO;
 using ObjCRuntime;
 using SDWebImage;
 
-namespace Drastic.SDWebImage
+namespace SDWebImage.DotNet
 {
 	// @protocol SDWebImageOperation <NSObject>
 	/*

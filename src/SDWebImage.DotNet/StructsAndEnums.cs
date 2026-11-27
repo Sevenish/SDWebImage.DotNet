@@ -2,9 +2,8 @@ using ObjCRuntime;
 using System;
 using CoreGraphics;
 using Foundation;
-using Drastic.SDWebImage;
 
-namespace Drastic.SDWebImage
+namespace SDWebImage.DotNet
 {
 	[Native]
 	public enum SDImageCacheType : long

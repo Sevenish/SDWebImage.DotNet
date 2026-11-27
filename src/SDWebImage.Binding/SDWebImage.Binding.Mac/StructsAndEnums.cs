@@ -6,7 +6,7 @@ using Foundation;
 using ObjCRuntime;
 using SDWebImage;
 
-namespace Drastic.SDWebImage
+namespace SDWebImage.DotNet
 {
 	static class CFunctions
 	{
