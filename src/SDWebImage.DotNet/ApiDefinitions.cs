@@ -478,6 +478,10 @@ interface ISDWebImageOperation { }
 	[BaseType (typeof (NSOperation))]
 	interface SDWebImageDownloaderOperation : SDWebImageDownloaderOperationInterface, SDWebImageOperation, INSUrlSessionTaskDelegate, INSUrlSessionDataDelegate
 	{
+		[Override]
+		[Export ("cancel")]
+		new void Cancel ();
+
 		// @property (readonly, nonatomic, strong) NSURLRequest * _Nullable request;
 		[NullAllowed, Export ("request", ArgumentSemantic.Strong)]
 		NSUrlRequest Request { get; }
