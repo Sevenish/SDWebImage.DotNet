@@ -12,6 +12,8 @@ The `external/SDWebImage` submodule is pinned to the stable SDWebImage **5.21.7*
 
 To regenerate the ignored XCFramework, use macOS with Xcode and its iOS, macOS, tvOS, and Mac Catalyst SDKs installed, plus the .NET 10 SDK and the iOS/macOS/tvOS workloads for binding builds. Generation was validated with Xcode 26.6 (build 17F113; SDKs 26.5) and .NET SDK 10.0.302.
 
+The repository selects .NET SDK 10.0.301 or a later installed .NET 10 feature band or patch, without rolling forward to .NET 11.
+
 Initialize the pinned native source and build from the repository root:
 
 ```sh

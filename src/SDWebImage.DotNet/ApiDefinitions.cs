@@ -470,7 +470,7 @@ interface ISDWebImageOperation { }
 
 		// @optional - (nullable NSURLSessionTask *)dataTask;
 		[Abstract]
-		[Export ("dataTask")]
+		[NullAllowed, Export ("dataTask")]
 		NSUrlSessionTask DataTask { get; }
 	}
 
@@ -484,11 +484,11 @@ interface ISDWebImageOperation { }
 
 		// @property (readonly, nonatomic, strong) NSURLSessionTask * _Nullable dataTask;
 		[NullAllowed, Export ("dataTask", ArgumentSemantic.Strong)]
-		NSUrlSessionTask DataTask { get; }
+		new NSUrlSessionTask DataTask { get; }
 
 		// @property (assign, nonatomic) BOOL shouldDecompressImages;
 		[Export ("shouldDecompressImages")]
-		bool ShouldDecompressImages { get; set; }
+		new bool ShouldDecompressImages { get; set; }
 
 		// @property (assign, nonatomic) BOOL shouldUseCredentialStorage __attribute__((deprecated("Property deprecated. Does nothing. Kept only for backwards compatibility")));
 		[Export ("shouldUseCredentialStorage")]
@@ -496,7 +496,7 @@ interface ISDWebImageOperation { }
 
 		// @property (nonatomic, strong) NSURLCredential * _Nullable credential;
 		[NullAllowed, Export ("credential", ArgumentSemantic.Strong)]
-		NSUrlCredential Credential { get; set; }
+		new NSUrlCredential Credential { get; set; }
 
 		// @property (readonly, assign, nonatomic) SDWebImageDownloaderOptions options;
 		[Export ("options", ArgumentSemantic.Assign)]
@@ -518,11 +518,11 @@ interface ISDWebImageOperation { }
 		// -(id _Nullable)addHandlersForProgress:(SDWebImageDownloaderProgressBlock _Nullable)progressBlock completed:(SDWebImageDownloaderCompletedBlock _Nullable)completedBlock;
 		[Export ("addHandlersForProgress:completed:")]
 		[return: NullAllowed]
-		NSObject AddHandlers ([NullAllowed] SDWebImageDownloaderProgressHandler progressHandler, [NullAllowed] SDWebImageDownloaderCompletedHandler completedHandler);
+		new NSObject AddHandlers ([NullAllowed] SDWebImageDownloaderProgressHandler progressHandler, [NullAllowed] SDWebImageDownloaderCompletedHandler completedHandler);
 
 		// -(BOOL)cancel:(id _Nullable)token;
 		[Export ("cancel:")]
-		bool Cancel ([NullAllowed] NSObject token);
+		new bool Cancel ([NullAllowed] NSObject token);
 	}
 
 	interface ISDWebImagePrefetcherDelegate { }
